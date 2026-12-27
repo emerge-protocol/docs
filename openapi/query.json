@@ -1,13 +1,13 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Emerge API",
-    "version": "1.0.0",
-    "description": "Privacy-first API for accessing consented user data. Emerge provides two main services: **Link** for collecting user consent and **Query** for retrieving user data.",
+    "title": "Emerge Query API",
+    "description": "Privacy-first API for retrieving consented user data. Query provides asynchronous and synchronous endpoints for accessing search, browsing, YouTube, ads, and receipt data.",
     "contact": {
       "name": "Emerge Support",
       "email": "account@emergedata.ai"
-    }
+    },
+    "version": "1.21.0"
   },
   "servers": [
     {
@@ -43,8 +43,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (start)",
               "title": "Begin"
-            }
+            },
+            "description": "Filter by event timestamp (start)"
           },
           {
             "name": "end",
@@ -60,8 +62,32 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (end)",
               "title": "End"
-            }
+            },
+            "description": "Filter by event timestamp (end)"
+          },
+          {
+            "name": "user_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 25
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "User IDs to filter by (max 25)",
+              "title": "User Ids"
+            },
+            "description": "User IDs to filter by (max 25)"
           },
           {
             "name": "category",
@@ -76,8 +102,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Category subtree to filter by",
               "title": "Category"
-            }
+            },
+            "description": "Category subtree to filter by"
           },
           {
             "name": "ingested_begin",
@@ -93,8 +121,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (start)",
               "title": "Ingested Begin"
-            }
+            },
+            "description": "Filter by ingestion timestamp (start)"
           },
           {
             "name": "ingested_end",
@@ -110,8 +140,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (end)",
               "title": "Ingested End"
-            }
+            },
+            "description": "Filter by ingestion timestamp (end)"
           }
         ],
         "requestBody": {
@@ -123,12 +155,14 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "maxItems": 25
                   },
                   {
                     "type": "null"
                   }
                 ],
+                "deprecated": true,
                 "title": "Users"
               }
             }
@@ -147,31 +181,9 @@
                     "summary": "Example response",
                     "value": {
                       "job_id": "82f80278-5e76-4d01-8f1d-b55e08f12a52",
-                      "status": "PENDING"
+                      "status": "RUNNING"
                     }
                   }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
                 }
               }
             }
@@ -182,6 +194,16 @@
               "application/json": {
                 "example": {
                   "detail": "Invalid token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -219,8 +241,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (start)",
               "title": "Begin"
-            }
+            },
+            "description": "Filter by event timestamp (start)"
           },
           {
             "name": "end",
@@ -236,8 +260,32 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (end)",
               "title": "End"
-            }
+            },
+            "description": "Filter by event timestamp (end)"
+          },
+          {
+            "name": "user_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 25
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "User IDs to filter by (max 25)",
+              "title": "User Ids"
+            },
+            "description": "User IDs to filter by (max 25)"
           },
           {
             "name": "category",
@@ -252,8 +300,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Category subtree to filter by",
               "title": "Category"
-            }
+            },
+            "description": "Category subtree to filter by"
           },
           {
             "name": "ingested_begin",
@@ -269,8 +319,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (start)",
               "title": "Ingested Begin"
-            }
+            },
+            "description": "Filter by ingestion timestamp (start)"
           },
           {
             "name": "ingested_end",
@@ -286,8 +338,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (end)",
               "title": "Ingested End"
-            }
+            },
+            "description": "Filter by ingestion timestamp (end)"
           }
         ],
         "requestBody": {
@@ -299,12 +353,14 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "maxItems": 25
                   },
                   {
                     "type": "null"
                   }
                 ],
+                "deprecated": true,
                 "title": "Users"
               }
             }
@@ -323,31 +379,9 @@
                     "summary": "Example response",
                     "value": {
                       "job_id": "82f80278-5e76-4d01-8f1d-b55e08f12a52",
-                      "status": "PENDING"
+                      "status": "RUNNING"
                     }
                   }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
                 }
               }
             }
@@ -358,6 +392,16 @@
               "application/json": {
                 "example": {
                   "detail": "Invalid token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -395,8 +439,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (start)",
               "title": "Begin"
-            }
+            },
+            "description": "Filter by event timestamp (start)"
           },
           {
             "name": "end",
@@ -412,8 +458,32 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (end)",
               "title": "End"
-            }
+            },
+            "description": "Filter by event timestamp (end)"
+          },
+          {
+            "name": "user_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 25
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "User IDs to filter by (max 25)",
+              "title": "User Ids"
+            },
+            "description": "User IDs to filter by (max 25)"
           },
           {
             "name": "category",
@@ -428,8 +498,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Category subtree to filter by",
               "title": "Category"
-            }
+            },
+            "description": "Category subtree to filter by"
           },
           {
             "name": "ingested_begin",
@@ -445,8 +517,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (start)",
               "title": "Ingested Begin"
-            }
+            },
+            "description": "Filter by ingestion timestamp (start)"
           },
           {
             "name": "ingested_end",
@@ -462,8 +536,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (end)",
               "title": "Ingested End"
-            }
+            },
+            "description": "Filter by ingestion timestamp (end)"
           }
         ],
         "requestBody": {
@@ -475,12 +551,14 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "maxItems": 25
                   },
                   {
                     "type": "null"
                   }
                 ],
+                "deprecated": true,
                 "title": "Users"
               }
             }
@@ -499,31 +577,9 @@
                     "summary": "Example response",
                     "value": {
                       "job_id": "82f80278-5e76-4d01-8f1d-b55e08f12a52",
-                      "status": "PENDING"
+                      "status": "RUNNING"
                     }
                   }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
                 }
               }
             }
@@ -534,6 +590,16 @@
               "application/json": {
                 "example": {
                   "detail": "Invalid token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -571,8 +637,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (start)",
               "title": "Begin"
-            }
+            },
+            "description": "Filter by event timestamp (start)"
           },
           {
             "name": "end",
@@ -588,8 +656,32 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (end)",
               "title": "End"
-            }
+            },
+            "description": "Filter by event timestamp (end)"
+          },
+          {
+            "name": "user_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 25
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "User IDs to filter by (max 25)",
+              "title": "User Ids"
+            },
+            "description": "User IDs to filter by (max 25)"
           },
           {
             "name": "category",
@@ -604,8 +696,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Category subtree to filter by",
               "title": "Category"
-            }
+            },
+            "description": "Category subtree to filter by"
           },
           {
             "name": "ingested_begin",
@@ -621,8 +715,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (start)",
               "title": "Ingested Begin"
-            }
+            },
+            "description": "Filter by ingestion timestamp (start)"
           },
           {
             "name": "ingested_end",
@@ -638,8 +734,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (end)",
               "title": "Ingested End"
-            }
+            },
+            "description": "Filter by ingestion timestamp (end)"
           }
         ],
         "requestBody": {
@@ -651,12 +749,14 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "maxItems": 25
                   },
                   {
                     "type": "null"
                   }
                 ],
+                "deprecated": true,
                 "title": "Users"
               }
             }
@@ -675,31 +775,9 @@
                     "summary": "Example response",
                     "value": {
                       "job_id": "82f80278-5e76-4d01-8f1d-b55e08f12a52",
-                      "status": "PENDING"
+                      "status": "RUNNING"
                     }
                   }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
                 }
               }
             }
@@ -710,6 +788,16 @@
               "application/json": {
                 "example": {
                   "detail": "Invalid token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -747,8 +835,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (start)",
               "title": "Begin"
-            }
+            },
+            "description": "Filter by event timestamp (start)"
           },
           {
             "name": "end",
@@ -764,8 +854,32 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by event timestamp (end)",
               "title": "End"
-            }
+            },
+            "description": "Filter by event timestamp (end)"
+          },
+          {
+            "name": "user_ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 25
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "User IDs to filter by (max 25)",
+              "title": "User Ids"
+            },
+            "description": "User IDs to filter by (max 25)"
           },
           {
             "name": "category",
@@ -780,8 +894,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Category subtree to filter by",
               "title": "Category"
-            }
+            },
+            "description": "Category subtree to filter by"
           },
           {
             "name": "ingested_begin",
@@ -797,8 +913,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (start)",
               "title": "Ingested Begin"
-            }
+            },
+            "description": "Filter by ingestion timestamp (start)"
           },
           {
             "name": "ingested_end",
@@ -814,8 +932,10 @@
                   "type": "null"
                 }
               ],
+              "description": "Filter by ingestion timestamp (end)",
               "title": "Ingested End"
-            }
+            },
+            "description": "Filter by ingestion timestamp (end)"
           }
         ],
         "requestBody": {
@@ -827,12 +947,14 @@
                     "type": "array",
                     "items": {
                       "type": "string"
-                    }
+                    },
+                    "maxItems": 25
                   },
                   {
                     "type": "null"
                   }
                 ],
+                "deprecated": true,
                 "title": "Users"
               }
             }
@@ -851,31 +973,9 @@
                     "summary": "Example response",
                     "value": {
                       "job_id": "82f80278-5e76-4d01-8f1d-b55e08f12a52",
-                      "status": "PENDING"
+                      "status": "RUNNING"
                     }
                   }
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
                 }
               }
             }
@@ -886,6 +986,16 @@
               "application/json": {
                 "example": {
                   "detail": "Invalid token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -915,7 +1025,6 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid",
               "title": "Task Id"
             }
           }
@@ -943,28 +1052,6 @@
               }
             }
           },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
-                }
-              }
-            }
-          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -980,7 +1067,17 @@
             "content": {
               "application/json": {
                 "example": {
-                  "detail": "User not found"
+                  "detail": "Job not found"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -1042,7 +1139,7 @@
             "content": {
               "application/json": {
                 "example": {
-                  "detail": "User not found"
+                  "detail": "Job not found"
                 }
               }
             }
@@ -1053,6 +1150,80 @@
             "bearerAuth": []
           }
         ],
+        "x-mint": {
+          "server": "https://query.emergedata.ai"
+        }
+      }
+    },
+    "/v1/sync/categories": {
+      "get": {
+        "tags": [
+          "Query Sync"
+        ],
+        "summary": "Get available categories",
+        "description": "Return distinct category paths available for a given table.",
+        "operationId": "get_available_categories_v1_sync_categories_get",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "table",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Table",
+              "description": "Table to retrieve categories from"
+            },
+            "description": "Table to retrieve categories from"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoriesResponse"
+                },
+                "examples": {
+                  "default": {
+                    "summary": "Example response",
+                    "value": {
+                      "categories": [
+                        "/Shopping/Apparel/Footwear",
+                        "/Sports/Running & Walking",
+                        "/Computers & Electronics/Software"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "example": {
+                  "detail": "Invalid token"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
         "x-mint": {
           "server": "https://query.emergedata.ai"
         }
@@ -1190,7 +1361,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 100000000,
+              "maximum": 10000,
               "minimum": 1,
               "description": "Maximum number of rows to return",
               "default": 1000,
@@ -1255,28 +1426,6 @@
               }
             }
           },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
-                }
-              }
-            }
-          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -1288,11 +1437,21 @@
             }
           },
           "404": {
-            "description": "Not Found",
+            "description": "User Not Found \u2013 the provided UID has no mapping for the requesting client.",
             "content": {
               "application/json": {
                 "example": {
-                  "detail": "User not found"
+                  "detail": "user_not_found"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -1435,7 +1594,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 100000000,
+              "maximum": 10000,
               "minimum": 1,
               "description": "Maximum number of rows to return",
               "default": 1000,
@@ -1499,28 +1658,6 @@
               }
             }
           },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
-                }
-              }
-            }
-          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -1532,11 +1669,21 @@
             }
           },
           "404": {
-            "description": "Not Found",
+            "description": "User Not Found \u2013 the provided UID has no mapping for the requesting client.",
             "content": {
               "application/json": {
                 "example": {
-                  "detail": "User not found"
+                  "detail": "user_not_found"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -1679,7 +1826,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 100000000,
+              "maximum": 10000,
               "minimum": 1,
               "description": "Maximum number of rows to return",
               "default": 1000,
@@ -1742,28 +1889,6 @@
               }
             }
           },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
-                }
-              }
-            }
-          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -1775,11 +1900,21 @@
             }
           },
           "404": {
-            "description": "Not Found",
+            "description": "User Not Found \u2013 the provided UID has no mapping for the requesting client.",
             "content": {
               "application/json": {
                 "example": {
-                  "detail": "User not found"
+                  "detail": "user_not_found"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -1922,7 +2057,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 100000000,
+              "maximum": 10000,
               "minimum": 1,
               "description": "Maximum number of rows to return",
               "default": 1000,
@@ -1988,28 +2123,6 @@
               }
             }
           },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
-                }
-              }
-            }
-          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -2021,11 +2134,21 @@
             }
           },
           "404": {
-            "description": "Not Found",
+            "description": "User Not Found \u2013 the provided UID has no mapping for the requesting client.",
             "content": {
               "application/json": {
                 "example": {
-                  "detail": "User not found"
+                  "detail": "user_not_found"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -2168,7 +2291,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 100000000,
+              "maximum": 10000,
               "minimum": 1,
               "description": "Maximum number of rows to return",
               "default": 1000,
@@ -2221,7 +2344,7 @@
                             {
                               "name": "Nike Pegasus 42",
                               "quantity": 1,
-                              "unit_price": 129.99,
+                              "price": 129.99,
                               "brand": "Nike",
                               "category": "/Shopping/Apparel/Footwear"
                             }
@@ -2242,28 +2365,6 @@
               }
             }
           },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
-                }
-              }
-            }
-          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -2275,82 +2376,11 @@
             }
           },
           "404": {
-            "description": "Not Found",
+            "description": "User Not Found \u2013 the provided UID has no mapping for the requesting client.",
             "content": {
               "application/json": {
                 "example": {
-                  "detail": "User not found"
-                }
-              }
-            }
-          }
-        },
-        "x-mint": {
-          "server": "https://query.emergedata.ai"
-        }
-      }
-    },
-    "/v1/sync/categories": {
-      "get": {
-        "tags": [
-          "Query Sync"
-        ],
-        "summary": "Get available categories",
-        "description": "Return distinct category paths available for a given table.",
-        "operationId": "get_available_categories_v1_sync_categories_get",
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "table",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "searches",
-                "browsing",
-                "youtube",
-                "ads",
-                "receipts"
-              ],
-              "title": "Table"
-            },
-            "description": "Table to retrieve categories from"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CategoriesResponse"
-                },
-                "examples": {
-                  "default": {
-                    "summary": "Category paths",
-                    "value": {
-                      "categories": [
-                        "/Shopping/Apparel/Footwear",
-                        "/Sports/Running & Walking",
-                        "/Computers & Electronics/Software"
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "example": {
-                  "detail": "Invalid token"
+                  "detail": "user_not_found"
                 }
               }
             }
@@ -2361,18 +2391,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
-                },
-                "example": {
-                  "detail": [
-                    {
-                      "loc": [
-                        "query",
-                        "uid"
-                      ],
-                      "msg": "Field required",
-                      "type": "missing"
-                    }
-                  ]
                 }
               }
             }
@@ -2382,10 +2400,103 @@
           "server": "https://query.emergedata.ai"
         }
       }
+    },
+    "/v1/graphql": {
+      "get": {
+        "tags": [
+          "GraphQL"
+        ],
+        "summary": "Handle Http Get",
+        "operationId": "handle_http_get_v1_graphql_get",
+        "responses": {
+          "200": {
+            "description": "The GraphiQL integrated development environment.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Not found if GraphiQL or query via GET are not enabled."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "GraphQL"
+        ],
+        "summary": "Handle Http Post",
+        "operationId": "handle_http_post_v1_graphql_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
     }
   },
   "components": {
     "schemas": {
+      "AdsDataResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/AdsEvent"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "applied_ingested_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Ingested End"
+          }
+        },
+        "type": "object",
+        "title": "AdsDataResponse"
+      },
       "AdsEvent": {
         "properties": {
           "user_id": {
@@ -2488,20 +2599,51 @@
           }
         },
         "type": "object",
-        "required": [
-          "user_id",
-          "event_id",
-          "timestamp",
-          "ingested_at",
-          "source_domain",
-          "landing_domain",
-          "url",
-          "title",
-          "category",
-          "brands",
-          "ad_network"
-        ],
         "title": "AdsEvent"
+      },
+      "BrowsingDataResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/BrowsingEvent"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "applied_ingested_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Ingested End"
+          }
+        },
+        "type": "object",
+        "title": "BrowsingDataResponse"
       },
       "BrowsingEvent": {
         "properties": {
@@ -2576,18 +2718,20 @@
           }
         },
         "type": "object",
-        "required": [
-          "user_id",
-          "event_id",
-          "timestamp",
-          "ingested_at",
-          "url",
-          "title",
-          "page_category",
-          "category",
-          "brands"
-        ],
         "title": "BrowsingEvent"
+      },
+      "CategoriesResponse": {
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Categories"
+          }
+        },
+        "type": "object",
+        "title": "CategoriesResponse"
       },
       "CreateJobResponse": {
         "properties": {
@@ -2601,226 +2745,6 @@
         },
         "type": "object",
         "title": "CreateJobResponse"
-      },
-      "AdsDataResponse": {
-        "properties": {
-          "data": {
-            "items": {
-              "$ref": "#/components/schemas/AdsEvent"
-            },
-            "type": "array",
-            "title": "Data"
-          },
-          "count": {
-            "type": "integer",
-            "title": "Count"
-          },
-          "next_cursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Cursor"
-          },
-          "has_more": {
-            "type": "boolean",
-            "title": "Has More"
-          },
-          "applied_ingested_end": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Applied Ingested End"
-          }
-        },
-        "type": "object",
-        "title": "DataResponse[AdsEvent]"
-      },
-      "BrowsingDataResponse": {
-        "properties": {
-          "data": {
-            "items": {
-              "$ref": "#/components/schemas/BrowsingEvent"
-            },
-            "type": "array",
-            "title": "Data"
-          },
-          "count": {
-            "type": "integer",
-            "title": "Count"
-          },
-          "next_cursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Cursor"
-          },
-          "has_more": {
-            "type": "boolean",
-            "title": "Has More"
-          },
-          "applied_ingested_end": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Applied Ingested End"
-          }
-        },
-        "type": "object",
-        "title": "DataResponse[BrowsingEvent]"
-      },
-      "ReceiptsDataResponse": {
-        "properties": {
-          "data": {
-            "items": {
-              "$ref": "#/components/schemas/ReceiptsEvent"
-            },
-            "type": "array",
-            "title": "Data"
-          },
-          "count": {
-            "type": "integer",
-            "title": "Count"
-          },
-          "next_cursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Cursor"
-          },
-          "has_more": {
-            "type": "boolean",
-            "title": "Has More"
-          },
-          "applied_ingested_end": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Applied Ingested End"
-          }
-        },
-        "type": "object",
-        "title": "DataResponse[ReceiptsEvent]"
-      },
-      "SearchDataResponse": {
-        "properties": {
-          "data": {
-            "items": {
-              "$ref": "#/components/schemas/SearchEvent"
-            },
-            "type": "array",
-            "title": "Data"
-          },
-          "count": {
-            "type": "integer",
-            "title": "Count"
-          },
-          "next_cursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Cursor"
-          },
-          "has_more": {
-            "type": "boolean",
-            "title": "Has More"
-          },
-          "applied_ingested_end": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Applied Ingested End"
-          }
-        },
-        "type": "object",
-        "title": "DataResponse[SearchEvent]"
-      },
-      "YouTubeDataResponse": {
-        "properties": {
-          "data": {
-            "items": {
-              "$ref": "#/components/schemas/YouTubeEvent"
-            },
-            "type": "array",
-            "title": "Data"
-          },
-          "count": {
-            "type": "integer",
-            "title": "Count"
-          },
-          "next_cursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Cursor"
-          },
-          "has_more": {
-            "type": "boolean",
-            "title": "Has More"
-          },
-          "applied_ingested_end": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Applied Ingested End"
-          }
-        },
-        "type": "object",
-        "title": "DataResponse[YouTubeEvent]"
       },
       "HTTPValidationError": {
         "properties": {
@@ -2838,7 +2762,6 @@
       "JobStatus": {
         "type": "string",
         "enum": [
-          "PENDING",
           "RUNNING",
           "COMPLETED",
           "FAILED"
@@ -2849,7 +2772,6 @@
         "properties": {
           "task_id": {
             "type": "string",
-            "format": "uuid",
             "title": "Task Id"
           },
           "status": {
@@ -2946,14 +2868,51 @@
           }
         },
         "type": "object",
-        "required": [
-          "name",
-          "quantity",
-          "price",
-          "brand",
-          "category"
-        ],
         "title": "ReceiptItem"
+      },
+      "ReceiptsDataResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/ReceiptsEvent"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "applied_ingested_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Ingested End"
+          }
+        },
+        "type": "object",
+        "title": "ReceiptsDataResponse"
       },
       "ReceiptsEvent": {
         "properties": {
@@ -3053,20 +3012,51 @@
           }
         },
         "type": "object",
-        "required": [
-          "user_id",
-          "event_id",
-          "timestamp",
-          "ingested_at",
-          "subject",
-          "retailer_name",
-          "receipt_currency",
-          "total_value",
-          "items",
-          "category",
-          "brands"
-        ],
         "title": "ReceiptsEvent"
+      },
+      "SearchDataResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/SearchEvent"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "applied_ingested_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Ingested End"
+          }
+        },
+        "type": "object",
+        "title": "SearchDataResponse"
       },
       "SearchEvent": {
         "properties": {
@@ -3152,19 +3142,18 @@
           }
         },
         "type": "object",
-        "required": [
-          "user_id",
-          "event_id",
-          "timestamp",
-          "ingested_at",
-          "url",
-          "title",
-          "query",
-          "intent",
-          "category",
-          "brands"
-        ],
         "title": "SearchEvent"
+      },
+      "Table": {
+        "type": "string",
+        "enum": [
+          "ads",
+          "searches",
+          "browsing",
+          "youtube",
+          "receipts"
+        ],
+        "title": "Table"
       },
       "ValidationError": {
         "properties": {
@@ -3189,15 +3178,61 @@
           "type": {
             "type": "string",
             "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
           }
         },
         "type": "object",
-        "required": [
-          "loc",
-          "msg",
-          "type"
-        ],
         "title": "ValidationError"
+      },
+      "YouTubeDataResponse": {
+        "properties": {
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/YouTubeEvent"
+            },
+            "type": "array",
+            "title": "Data"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "applied_ingested_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Applied Ingested End"
+          }
+        },
+        "type": "object",
+        "title": "YouTubeDataResponse"
       },
       "YouTubeEvent": {
         "properties": {
@@ -3261,45 +3296,17 @@
           }
         },
         "type": "object",
-        "required": [
-          "user_id",
-          "event_id",
-          "timestamp",
-          "ingested_at",
-          "url",
-          "title",
-          "category",
-          "brands"
-        ],
         "title": "YouTubeEvent"
-      },
-      "CategoriesResponse": {
-        "type": "object",
-        "title": "CategoriesResponse",
-        "properties": {
-          "categories": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "title": "Categories"
-          }
-        }
       }
     },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",
-        "scheme": "bearer",
-        "description": "API token from the Control Room. Include as `Authorization: Bearer <token>`"
+        "description": "API token from the Control Room. Include as `Authorization: Bearer <token>`",
+        "scheme": "bearer"
       }
     }
   },
-  "security": [
-    {
-      "bearerAuth": []
-    }
-  ],
   "tags": [
     {
       "name": "Query Async",
